@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/alaa.khalil/Downloads/coding_course_brochure.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورس البرمجة للأطفال</title>
+<link href="./كورس البرمجة للأطفال_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --green:  #2D9B6F;
+    --green-light: #E8F7F1;
+    --green-mid: #A8DFC8;
+    --blue:   #1E6FBF;
+    --blue-light: #E6F1FB;
+    --amber:  #D4800A;
+    --amber-light: #FEF3E2;
+    --purple: #6241C5;
+    --purple-light: #EFECFD;
+    --dark:   #1A1A2E;
+    --gray:   #F5F5F0;
+    --text:   #2C2C2C;
+    --muted:  #6B6B6B;
+    --white:  #FFFFFF;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #FAFAF8;
+    color: var(--text);
+    line-height: 1.7;
+    direction: rtl;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--dark);
+    color: white;
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(45,155,111,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -60px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(98,65,197,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(45,155,111,0.2);
+    color: #7EDCB5;
+    border: 1px solid rgba(126,220,181,0.3);
+    padding: 5px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span { color: #7EDCB5; }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #7EDCB5;
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  /* ===== SECTION ===== */
+  .section { padding: 48px 40px; }
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* ===== PHASES ===== */
+  .phases { display: flex; flex-direction: column; gap: 20px; }
+
+  .phase-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .phase-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .phase-meta { flex: 1; }
+  .phase-name {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .phase-weeks {
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: 600;
+    opacity: 0.75;
+  }
+  .phase-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+
+  .phase-body { padding: 0 20px 18px; }
+  .lectures-list { display: flex; flex-direction: column; gap: 10px; }
+  .lec-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+  }
+  .lec-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .lec-content {}
+  .lec-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+  .lec-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .phase-tip {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tip-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+  /* Phase 1 - Green */
+  .p1 .phase-header { background: var(--green-light); }
+  .p1 .phase-icon { background: var(--green-mid); }
+  .p1 .phase-name { color: #1A6A49; }
+  .p1 .phase-weeks { color: var(--green); }
+  .p1 .phase-tag { background: var(--green); color: white; }
+  .p1 .lec-item { background: #F2FBF7; }
+  .p1 .lec-num { background: var(--green-mid); color: #1A6A49; }
+  .p1 .lec-title { color: #1A6A49; }
+  .p1 .phase-tip { background: #E4F5EE; color: #1A6A49; border-right: 3px solid var(--green); }
+
+  /* Phase 2 - Blue */
+  .p2 .phase-header { background: var(--blue-light); }
+  .p2 .phase-icon { background: #B5D4F4; }
+  .p2 .phase-name { color: #0D4A8C; }
+  .p2 .phase-weeks { color: var(--blue); }
+  .p2 .phase-tag { background: var(--blue); color: white; }
+  .p2 .lec-item { background: #F0F7FE; }
+  .p2 .lec-num { background: #B5D4F4; color: #0D4A8C; }
+  .p2 .lec-title { color: #0D4A8C; }
+  .p2 .phase-tip { background: #E3F0FC; color: #0D4A8C; border-right: 3px solid var(--blue); }
+
+  /* Phase 3 - Amber */
+  .p3 .phase-header { background: var(--amber-light); }
+  .p3 .phase-icon { background: #FAD9A0; }
+  .p3 .phase-name { color: #8A5200; }
+  .p3 .phase-weeks { color: var(--amber); }
+  .p3 .phase-tag { background: var(--amber); color: white; }
+  .p3 .lec-item { background: #FEF7ED; }
+  .p3 .lec-num { background: #FAD9A0; color: #8A5200; }
+  .p3 .lec-title { color: #8A5200; }
+  .p3 .phase-tip { background: #FDF0DC; color: #8A5200; border-right: 3px solid var(--amber); }
+
+  /* Phase 4 - Purple */
+  .p4 .phase-header { background: var(--purple-light); }
+  .p4 .phase-icon { background: #CFC7F5; }
+  .p4 .phase-name { color: #3D2899; }
+  .p4 .phase-weeks { color: var(--purple); }
+  .p4 .phase-tag { background: var(--purple); color: white; }
+  .p4 .lec-item { background: #F5F3FE; }
+  .p4 .lec-num { background: #CFC7F5; color: #3D2899; }
+  .p4 .lec-title { color: #3D2899; }
+  .p4 .phase-tip { background: #EDE9FC; color: #3D2899; border-right: 3px solid var(--purple); }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(0,0,0,0.08), transparent);
+    margin: 0 40px;
+  }
+
+  /* ===== OUTCOMES ===== */
+  .outcomes-section {
+    background: var(--dark);
+    padding: 48px 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .outcomes-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,155,111,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .outcomes-section .section-title { color: white; }
+  .outcomes-section .section-desc { color: rgba(255,255,255,0.6); }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .outcome-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .outcome-card:hover { background: rgba(255,255,255,0.08); }
+  .outcome-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .outcome-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .outcome-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #F0EFEB;
+    padding: 28px 40px;
+    text-align: center;
+  }
+  .footer-msg {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .footer-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero::before, .hero::after, .outcomes-section::before { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero h1 { font-size: 28px; }
+    .section { padding: 36px 20px; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .outcomes-section { padding: 36px 20px; }
+    .footer { padding: 24px 20px; }
+    .divider { margin: 0 20px; }
+    .hero-stats { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 كورس مخصوص للأطفال</div>
+  <h1>نعلّم أطفالك<br><span>البرمجة من الصفر</span></h1>
+  <p class="hero-sub">برنامج متكامل مصمم خصيصاً للأطفال من 6 إلى 12 سنة — بدون أي خبرة سابقة</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">10</span>
+      <span class="stat-label">أسابيع</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">20</span>
+      <span class="stat-label">محاضرة</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">6–12</span>
+      <span class="stat-label">سنة</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">مراحل</span>
+    </div>
+  </div>
+</div>
+
+<!-- PHASES SECTION -->
+<div class="section">
+  <div class="section-title">خطة الكورس كاملة</div>
+  <p class="section-desc">كل مرحلة مبنية على اللي قبلها — من الأساسيات لحد ما طفلك يعمل مشروعه الخاص</p>
+
+  <div class="phases">
+
+    <!-- Phase 1 -->
+    <div class="phase-card p1">
+      <div class="phase-header">
+        <div class="phase-icon">💻</div>
+        <div class="phase-meta">
+          <div class="phase-name">المرحلة الأولى — الكمبيوتر والتفكير المنطقي</div>
+          <div class="phase-weeks">أسبوع 1 و 2 &nbsp;·&nbsp; 4 محاضرات</div>
+        </div>
+        <div class="phase-tag">البداية</div>
+      </div>
+      <div class="phase-body">
+        <div class="lectures-list">
+          <div class="lec-item">
+            <div class="lec-num">م١</div>
+            <div class="lec-content">
+              <div class="lec-title">الكمبيوتر وأجزاؤه</div>
+              <div class="lec-desc">الشاشة، الكيبورد، الماوس، المعالج — بأسلوب بسيط وأمثلة من حياة الأطفال</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٢</div>
+            <div class="lec-content">
+              <div class="lec-title">ازاي الكمبيوتر بيفهم التعليمات؟</div>
+              <div class="lec-desc">فكرة البرامج والأوامر — لعبة "أنا روبوت" العملية في الفصل</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٣</div>
+            <div class="lec-content">
+              <div class="lec-title">التعامل مع الجهاز</div>
+              <div class="lec-desc">تشغيل الجهاز، فتح برامج، الماوس والكيبورد بألعاب تفاعلية ممتعة</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٤</div>
+            <div class="lec-content">
+              <div class="lec-title">التفكير المنطقي وترتيب الخطوات</div>
+              <div class="lec-desc">حل ألغاز بسيطة، ترتيب الأوامر، وفكرة الخوارزمية بأسلوب لعب</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-tip">
+          <span class="tip-icon">💡</span>
+          <span>الأطفال الصغار (6-8 سنة) بيتعلموا بإيديهم — هنستخدم كروت ملونة وأنشطة حركية بدون شاشة في بعض الأوقات</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card p2">
+      <div class="phase-header">
+        <div class="phase-icon">🧩</div>
+        <div class="phase-meta">
+          <div class="phase-name">المرحلة الثانية — Code.org</div>
+          <div class="phase-weeks">أسبوع 3 لـ 5 &nbsp;·&nbsp; 6 محاضرات</div>
+        </div>
+        <div class="phase-tag">البرمجة بالألعاب</div>
+      </div>
+      <div class="phase-body">
+        <div class="lectures-list">
+          <div class="lec-item">
+            <div class="lec-num">م٥</div>
+            <div class="lec-content">
+              <div class="lec-title">أول خطوة في البرمجة</div>
+              <div class="lec-desc">تعرف على موقع Code.org وحل أول puzzle مع المدرب خطوة بخطوة</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٦</div>
+            <div class="lec-content">
+              <div class="lec-title">الأوامر والتسلسل</div>
+              <div class="lec-desc">تحريك الشخصية وفهم ترتيب الأوامر، إنهاء أول مستوى بنجاح</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٧</div>
+            <div class="lec-content">
+              <div class="lec-title">الحلقات والتكرار (Loops)</div>
+              <div class="lec-desc">ليه نكرر بدل ما نكتب نفس الأمر 10 مرات؟ تطبيق عملي على Code.org</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٨</div>
+            <div class="lec-content">
+              <div class="lec-title">مسابقة الـ Loops</div>
+              <div class="lec-desc">تمارين أصعب شوية + مسابقة ودية بين الأطفال مع جوائز رمزية</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٩</div>
+            <div class="lec-content">
+              <div class="lec-title">الشروط واتخاذ القرارات (If/Else)</div>
+              <div class="lec-desc">بأمثلة من الحياة: لو الجو حر → البس تيشرت، لو بارد → البس جاكيت</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٠</div>
+            <div class="lec-content">
+              <div class="lec-title">مراجعة واحتفال بإتمام Code.org</div>
+              <div class="lec-desc">مراجعة كل المفاهيم + شهادة إتمام Code.org لكل طفل</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-tip">
+          <span class="tip-icon">🏆</span>
+          <span>هنحتفل بكل إنجاز صغير — تصفيق، ستيكر، وشهادة إتمام مطبوعة في نهاية المرحلة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card p3">
+      <div class="phase-header">
+        <div class="phase-icon">🎨</div>
+        <div class="phase-meta">
+          <div class="phase-name">المرحلة الثالثة — Scratch</div>
+          <div class="phase-weeks">أسبوع 6 لـ 9 &nbsp;·&nbsp; 8 محاضرات</div>
+        </div>
+        <div class="phase-tag">الإبداع والمشاريع</div>
+      </div>
+      <div class="phase-body">
+        <div class="lectures-list">
+          <div class="lec-item">
+            <div class="lec-num">م١١</div>
+            <div class="lec-content">
+              <div class="lec-title">أهلاً بـ Scratch</div>
+              <div class="lec-desc">واجهة البرنامج والشخصيات والبلوكس — تحريك قطة Scratch الأولى</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٢</div>
+            <div class="lec-content">
+              <div class="lec-title">حركة وصوت وخلفيات</div>
+              <div class="lec-desc">أول مشروع بسيط: شخصية بتمشي وبتعمل صوت في مشهد مختار</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٣</div>
+            <div class="lec-content">
+              <div class="lec-title">الأحداث والحوار</div>
+              <div class="lec-desc">أوامر الضغط والمفاتيح، بناء حوار بين شخصيتين في مشهد واحد</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٤</div>
+            <div class="lec-content">
+              <div class="lec-title">قصة متحركة — عرض أمام الفصل</div>
+              <div class="lec-desc">كل طفل يعمل قصة قصيرة متحركة من 3 مشاهد ويعرضها على زملاؤه</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٥</div>
+            <div class="lec-content">
+              <div class="lec-title">نعمل لعبة بسيطة</div>
+              <div class="lec-desc">لعبة "امسك الكرة" — الحركة بالسهام، النقاط، وفكرة التصادم</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٦</div>
+            <div class="lec-content">
+              <div class="lec-title">تطوير اللعبة بلمسة شخصية</div>
+              <div class="lec-desc">إضافة مستويات أو أعداء أو أصوات — كل طفل يضيف أفكاره الخاصة</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٧</div>
+            <div class="lec-content">
+              <div class="lec-title">المشروع الحر — البداية</div>
+              <div class="lec-desc">كل طفل يختار مشروعه الأخير (قصة أو لعبة) ويبدأ تنفيذه بمساعدة المدرب</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م١٨</div>
+            <div class="lec-content">
+              <div class="lec-title">إكمال المشروع + تدريب على التقديم</div>
+              <div class="lec-desc">إنهاء المشاريع والتدرب على شرح الفكرة وتقديمها أمام الجمهور</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-tip">
+          <span class="tip-icon">🎯</span>
+          <span>الإبداع أهم من الكمال — كل طفل بيختار أفكاره بنفسه وده بيزيد حماسه وارتباطه بالمشروع</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-card p4">
+      <div class="phase-header">
+        <div class="phase-icon">🎓</div>
+        <div class="phase-meta">
+          <div class="phase-name">المرحلة الرابعة — الحفل الختامي</div>
+          <div class="phase-weeks">أسبوع 10 &nbsp;·&nbsp; 2 محاضرات</div>
+        </div>
+        <div class="phase-tag">التخرج</div>
+      </div>
+      <div class="phase-body">
+        <div class="lectures-list">
+          <div class="lec-item">
+            <div class="lec-num">م١٩</div>
+            <div class="lec-content">
+              <div class="lec-title">مراجعة عامة وتجهيز العروض</div>
+              <div class="lec-desc">مراجعة كل اللي اتعلمناه + بروفة التقديم النهائي أمام الزملاء</div>
+            </div>
+          </div>
+          <div class="lec-item">
+            <div class="lec-num">م٢٠</div>
+            <div class="lec-content">
+              <div class="lec-title">🎉 حفل التخرج مع الأهل</div>
+              <div class="lec-desc">كل طفل يعرض مشروعه أمام أهله — توزيع شهادات التخرج والتصوير التذكاري</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-tip">
+          <span class="tip-icon">👨‍👩‍👧</span>
+          <span>أهل الطلاب مدعوون لحضور المحاضرة الأخيرة للاحتفال بإنجاز أطفالهم وتصوير لحظة التخرج</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- OUTCOMES -->
+<div class="outcomes-section">
+  <div class="section-title">ايه اللي هيستفيده طفلك بعد الكورس؟</div>
+  <p class="section-desc">مش بس معلومات — مهارات حقيقية هتفرق في حياة طفلك</p>
+
+  <div class="outcomes-grid">
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(45,155,111,0.2);">🧠</div>
+      <div>
+        <div class="outcome-title">تفكير منطقي وحل المشكلات</div>
+        <div class="outcome-desc">طفلك هيتعلم يحلل المشكلة، يقسمها لخطوات صغيرة، ويلاقي حل — مهارة بتنفع في كل مواد المدرسة</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(30,111,191,0.2);">💻</div>
+      <div>
+        <div class="outcome-title">مهارات الكمبيوتر الأساسية</div>
+        <div class="outcome-desc">هيعرف يتعامل مع الجهاز باحتراف — من تشغيله لاستخدام البرامج بثقة وسهولة</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(212,128,10,0.2);">🎮</div>
+      <div>
+        <div class="outcome-title">يصنع لعبته وقصته بنفسه</div>
+        <div class="outcome-desc">مش بس يلعب — هيعمل ألعاب وقصص متحركة من تصميمه الخاص باستخدام Scratch</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(98,65,197,0.2);">🎤</div>
+      <div>
+        <div class="outcome-title">الثقة بالنفس والتقديم أمام الجمهور</div>
+        <div class="outcome-desc">من خلال عروض أمام الزملاء والأهل، طفلك بيتعلم يشرح أفكاره بثقة وطلاقة</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(45,155,111,0.2);">🤝</div>
+      <div>
+        <div class="outcome-title">العمل الجماعي والتعاون</div>
+        <div class="outcome-desc">الأنشطة الجماعية والمسابقات الودية بتعلمه يشتغل مع غيره ويحترم أفكار الفريق</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(212,128,10,0.2);">🚀</div>
+      <div>
+        <div class="outcome-title">أساس قوي لمستقبل التكنولوجيا</div>
+        <div class="outcome-desc">المفاهيم اللي هيتعلمها — الحلقات، الشروط، الأحداث — هي نفس أساسيات Python وJavaScript لما يكبر</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(30,111,191,0.2);">🎨</div>
+      <div>
+        <div class="outcome-title">الإبداع والتعبير عن الأفكار</div>
+        <div class="outcome-desc">البرمجة بتخلي طفلك يحول أفكاره لحاجة حقيقية يشوفها ويلمسها — ده بيشعله خيال مش بينطفي</div>
+      </div>
+    </div>
+
+    <div class="outcome-card">
+      <div class="outcome-icon-wrap" style="background: rgba(98,65,197,0.2);">📜</div>
+      <div>
+        <div class="outcome-title">شهادتان معتمدتان</div>
+        <div class="outcome-desc">شهادة إتمام Code.org + شهادة إتمام الكورس الرسمية من السنتر مع مشروع نهائي كامل</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-msg">ابدأ رحلة طفلك في البرمجة النهارده 🌟</div>
+  <div class="footer-sub">شهرين ونص من التعلم والمرح والإبداع — استثمار في مستقبل طفلك</div>
+</div>
+
+
+
+</body></html>
